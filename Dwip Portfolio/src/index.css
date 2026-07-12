@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #09090F;
+  --color-surface: #12121C;
+  --color-card: #1A1A28;
+  --color-border-custom: rgba(255, 255, 255, 0.08);
+  --color-text-custom: #E8E6F0;
+  --color-muted-custom: #7A78A0;
+  --color-violet: #7C5CFC;
+  --color-violet-soft: rgba(124, 92, 252, 0.15);
+  --color-teal: #2DDAB0;
+  --color-white-custom: #FFFFFF;
+  
+  --font-sans: 'Space Grotesk', sans-serif;
+  --font-syne: 'Syne', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #09090F;
+  color: #E8E6F0;
+  font-family: 'Space Grotesk', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #09090F;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(124, 92, 252, 0.3);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(124, 92, 252, 0.5);
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  background: rgba(18, 18, 28, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-card {
+  background: rgba(26, 26, 40, 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  background: rgba(26, 26, 40, 0.65);
+  border-color: rgba(124, 92, 252, 0.3);
+  box-shadow: 0 10px 30px -10px rgba(124, 92, 252, 0.15);
+}
+
+.glass-card-teal:hover {
+  border-color: rgba(45, 218, 176, 0.3);
+  box-shadow: 0 10px 30px -10px rgba(45, 218, 176, 0.15);
+}
+
+/* Background Grids */
+.grid-bg {
+  background-size: 50px 50px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+}
+
+/* Micro Animations & Glows */
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+.floating-blob {
+  filter: blur(120px);
+  animation: pulseGlow 15s infinite ease-in-out;
+  pointer-events: none;
+}
+
+/* Hide default cursor on desktop for custom pointer if desired, but we keep native clean */
+.text-gradient {
+  background: linear-gradient(135deg, #7C5CFC 0%, #2DDAB0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Custom scroll progress indicator */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(to right, #7C5CFC, #2DDAB0);
+  transform-origin: 0%;
+  z-index: 1000;
+}
